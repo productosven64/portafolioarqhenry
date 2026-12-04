@@ -894,24 +894,92 @@
       box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
     }
 
-    .btn-cta-email {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 0.95rem 2rem;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 1rem;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      transition: all 0.25s ease;
+    .contact-form {
+      max-width: 760px;
+      margin: 2rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      text-align: left;
     }
 
-    .btn-cta-email:hover {
-      background: rgba(255, 255, 255, 0.16);
-      transform: translateY(-3px);
+    .contact-form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .contact-form-field-full {
+      grid-column: 1 / -1;
+    }
+
+    .contact-form-label {
+      color: var(--gold-light);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      background: rgba(7, 10, 18, 0.72);
+      color: #ffffff;
+      font: inherit;
+    }
+
+    .contact-form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .contact-form input:focus-visible,
+    .contact-form textarea:focus-visible,
+    .contact-consent input:focus-visible,
+    .contact-submit:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+
+    .contact-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .contact-consent input {
+      width: auto;
+      margin-top: 0.2rem;
+      accent-color: var(--gold-light);
+    }
+
+    .contact-submit {
+      justify-self: start;
+      padding: 0.9rem 1.8rem;
+      border: 0;
+      border-radius: 50px;
+      background: var(--gold-light);
+      color: #111827;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .contact-submit:not(:disabled):hover {
+      transform: translateY(-2px);
+    }
+
+    .contact-form-note {
+      grid-column: 1 / -1;
+      margin: 0 !important;
+      color: var(--text-muted) !important;
+      font-size: 0.85rem !important;
     }
 
     .contact-info-pills {
@@ -1030,6 +1098,13 @@
       }
       .audio-notice-text {
         text-align: center;
+      }
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+      .contact-form-field-full,
+      .contact-form-note {
+        grid-column: auto;
       }
     }
   </style>
@@ -1577,7 +1652,7 @@
         <span class="section-tag">Contacto Directo</span>
         <h2>Coordinemos una Entrevista o Demostración Técnica</h2>
         <p>
-          Estoy listo para aportar valor inmediato a su catálogo inmobiliario. Puede contactarme directamente por WhatsApp o correo electrónico para agendar una reunión.
+          Estoy listo para aportar valor a su catálogo inmobiliario. Déjeme sus datos y me pondré en contacto para conversar sobre su proyecto.
         </p>
 
         <div class="contact-actions">
@@ -1586,20 +1661,42 @@
             Escribir por WhatsApp (+58 424 2092923)
           </a>
 
-          <a href="mailto:hmarchan2026@gmail.com?subject=Oportunidad%20Laboral%20Audiovisual%20Inmobiliaria&body=Hola%20Arq.%20Henry%20Marchan%2C%20revisamos%20su%20portafolio%20de%20video%20y%20nos%20gustar%C3%ADa%20conversar%20sobre%20una%20oportunidad%20con%20nuestra%20empresa." class="btn-cta-email">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            Enviar Correo (hmarchan2026@gmail.com)
-          </a>
         </div>
+
+        <form class="contact-form" action="https://formspree.io/f/mppralkw" method="POST">
+          <input type="hidden" name="_subject" value="Nueva consulta desde el portafolio">
+          <label class="contact-form-field">
+            <span class="contact-form-label">Nombre completo *</span>
+            <input type="text" name="name" autocomplete="name" maxlength="120" required>
+          </label>
+          <label class="contact-form-field">
+            <span class="contact-form-label">Correo electrónico *</span>
+            <input type="email" name="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label class="contact-form-field">
+            <span class="contact-form-label">Teléfono *</span>
+            <input type="tel" name="phone" autocomplete="tel" maxlength="30" required>
+          </label>
+          <label class="contact-form-field">
+            <span class="contact-form-label">Empresa</span>
+            <input type="text" name="company" autocomplete="organization" maxlength="120">
+          </label>
+          <label class="contact-form-field contact-form-field-full">
+            <span class="contact-form-label">Cuénteme brevemente qué necesita *</span>
+            <textarea name="message" maxlength="2000" required></textarea>
+          </label>
+          <label class="contact-consent contact-form-field-full">
+            <input type="checkbox" name="consent" value="accepted" required>
+            <span>Acepto que mis datos se utilicen únicamente para responder a esta consulta.</span>
+          </label>
+          <button class="contact-submit" type="submit">Enviar consulta</button>
+          <p class="contact-form-note">Los datos se utilizarán únicamente para responder a esta consulta.</p>
+        </form>
 
         <div class="contact-info-pills">
           <div class="info-pill">
             <span>📱 WhatsApp:</span>
             <strong>+58 424 2092923</strong>
-          </div>
-          <div class="info-pill">
-            <span>✉️ Email:</span>
-            <strong>hmarchan2026@gmail.com</strong>
           </div>
           <div class="info-pill">
             <span>📍 Ciudad:</span>
